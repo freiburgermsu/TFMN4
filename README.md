@@ -143,6 +143,44 @@ region × carbon source × platform), each saved and visualised in its own folde
   vanillate lineages (5 FDR-significant), but the adjacent 6 kb region rises identically — a
   co-amplified segment or a technical drift, which the DB cannot resolve.
 
+## Community unmixing — per-variant rates from community growth (`s15`, complementary)
+
+Can the measured community growth rate be read as the abundance-weighted sum of the
+variants' growth rates, and can each variant's rate be recovered from the community
+data directly, instead of from how its relative frequency changes? `s15` inverts
+μ_community = Σᵢ fᵢ rᵢ across every culture × transfer cell. The model has per-transfer
+offsets, a well effect, REML-estimated shrinkage (nothing hand-tuned), and
+τ-integrated posteriors. It reads the existing pipeline outputs and changes none of them.
+
+```bash
+~/Documents/py_venv/bin/python scripts/s15d_unmixing_all.py     # all datasets + cross-environment comparison
+```
+
+**Answer: in principle yes, in these data no.** Composition moves the community rate by
+only 0.001–0.017/h between cultures; one OD max-slope μ carries 0.009–0.058/h of noise.
+- The forward check fails to confirm the identity. Composition-weighted count-derived
+  rates predict within-transfer μ differences with a pooled slope of 0.48 (95% CI
+  −0.12 to 1.07) over 6 independent environments, where 1 is expected.
+- Unmixing finds no detectable variant-rate spread in any environment (bootstrap
+  p ≥ 0.11, no held-out skill). It only bounds the SD at ≤ 0.04–0.13/h, consistent with
+  the 0.009–0.024/h implied by the trajectories but much looser. Just 1–11 dominant
+  variants per environment are individually resolvable, and they sit within ±0.05/h
+  of the community level.
+- Power: today's data would detect the trajectory-implied differences 0–7% of the
+  time. 80% needs about 6–11× more precise community rates plus cultures that share
+  variants (defined mixtures), because founder-effect winners are confounded with
+  well effects.
+- The s12 absolute rates, which spread 2–45× wider, fail the forward check (slope ≈ 0.1;
+  CI excludes 1 in 6 of 8 environments) even though a spread that large would be
+  detectable (power 56–87% in TFMN4 and TFMN7 4MXB). Community growth rejects the s12
+  spread, which is consistent with s12's own `anchor/prior-driven` flags.
+
+Outputs per dataset: `community_unmixing_{rates,summary,forward,signal_budget,cells,alleles,concordance,power}.csv`
+and `figures/community_unmixing.png`; across environments:
+`outputs_lims/comparison/community_unmixing_{environments,forward_meta}.csv` and
+`figures/community_unmixing_environments.png`. Write-up: [`docs/COMMUNITY_UNMIXING.md`](docs/COMMUNITY_UNMIXING.md)
+(METHODS §12).
+
 ## Repository layout
 
 ```
@@ -168,6 +206,11 @@ scripts/
   s14c_segmented_figures.py     segmented figure suite (overview, params, gallery, allele)
   s14d_model_comparison.py      1-var (s03) vs 4-var (s14) head-to-head (tables + figures)
   s14e_fit_error.py             focused 1-var vs 4-var fit-error comparison (table + figure)
+  unmixing_core.py              REML engine for community unmixing (variance components, BLUPs, LOCO)
+  s15_community_unmixing.py     COMPLEMENTARY: per-variant rates from community growth x composition
+  s15b_unmixing_power.py        power of unmixing vs community-rate noise (simulation on the real design)
+  s15c_unmixing_figures.py      community_unmixing.png (forward check, budget, LOCO, rates, power)
+  s15d_unmixing_all.py          run s15/s15b/s15c on every dataset + cross-environment comparison
   run_all.py               run the whole pipeline in order
   lims01_extract.py        evaluate the LIMS DB; per-environment inputs -> lims_data/
   lims_run_all.py          run every LIMS environment (barcode + copy number) in parallel
@@ -178,6 +221,7 @@ docs/
   DATA_DICTIONARY.md        every output file + column
   EXPERIMENTAL_REQUIREMENTS.md   what data gives which growth-rate quantity (+ absolute)
   LIMS_REANALYSIS.md        the LIMS DB evaluation + per-environment re-analysis
+  COMMUNITY_UNMIXING.md     per-variant rates from community growth (s15): model, results, confounds
 lims_data/                 per-environment inputs extracted from the LIMS DB (+ inventory/)
 outputs_lims/              barcode/<env>/, copy_number/<env>/, comparison/, REPORT.md
 outputs/
@@ -198,6 +242,7 @@ outputs/
   model_comparison_summary.csv                 1-var vs 4-var head-to-head (s14d)
   model_comparison_by_trajectory.csv           per-trajectory 1-var vs 4-var + LOOCV (s14d)
   model_fit_error.csv / _by_trajectory.csv     1-var vs 4-var fit-error comparison (s14e)
+  community_unmixing_*.csv                     per-variant rates unmixed from community growth (s15/s15b)
   intermediate/        tidy data, depth, OD time axis, OD bulk rate (mu_bulk)
   figures/             richness, sweeps, growth heatmap, OD-anchor falsification, global-growth fit,
                        segmented_{overview,parameters,gallery,allele}.png (s14c two-phase figures),

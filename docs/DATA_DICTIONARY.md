@@ -217,6 +217,83 @@ On 3-transfer datasets (amplicon), only a reduced `segmented_overview.png` is dr
 `model_fit_error.png` (`s14e`: per-variant in-sample RMSE dumbbell, the 1-var's residual structure by timepoint, the in-sample-vs-out-of-sample optimism ladder, and the paired RMSE scatter showing error is identical except on the 13 refined).
 Drawn only for datasets with adopted switches (WGS).
 
+### Community unmixing (`s15`/`s15b`/`s15c`; METHODS §12, docs/COMMUNITY_UNMIXING.md)
+COMPLEMENTARY to everything above: each variant's **absolute** rate is recovered from how
+the **community growth rate** (s08 μ_bulk) differs between cultures of different
+**composition** — the replicator identity μ = Σᵢ fᵢ rᵢ inverted across culture × transfer
+cells — without using how any frequency changes over time. All variances are REML
+estimates (no hand-set weights). Written for every dataset with ≥ 3 independent cultures
+(wells); the B4-only amplicon runs are skipped.
+
+**`community_unmixing_rates.csv`** — one row per variant (most resolvable first).
+| Column | Meaning |
+|---|---|
+| `in_design` | the variant has reads in at least one cell with a reliable community rate |
+| `n_cells_present`, `max_freq`, `exposure`, `leverage` | cells it appears in; its peak read fraction; Σ f; Σ f² over cells |
+| `se_data_only` | prior-free resolvability: the GLS SE its rate would have as a single extra fixed effect in the composition-blind model (∞ = no information) |
+| `resolvable` | `se_data_only ≤ 0.05/h` |
+| `r_unmix_per_h`, `r_unmix_sd`, `ci95_lo`, `ci95_hi` | **headline**: unmixed absolute rate [1/h] ± posterior SD and 95% interval, from the iid model (M1) **averaged over the uncertainty in the variant spread τ** (flat prior on τ; calibrated when the signal is weak, where a plug-in τ̂ ≈ 0 would be over-confident) |
+| `deviation_from_community` | `r_unmix_per_h` minus the community level m |
+| `info_gain` | 1 − posterior SD / prior SD of the deviation (0 = the data taught nothing) |
+| `r_unmix_plugin_per_h`, `r_unmix_plugin_sd` | M1 with the REML τ̂ plugged in (collapses to m when τ̂ = 0) |
+| `r_allele_model_per_h`, `r_allele_model_sd` | allele-additive model M2 (verA + verB + residual), plug-in |
+| `r_s12_per_h`, `counts_rel_per_h` | for comparison: the s12 global rate, and the s09b count-derived relative rate `beta_pooled_per_cycle / τ_exp` [1/h] |
+
+**`community_unmixing_summary.csv`** — one row per model and sensitivity. `model`
+(`M0_composition_blind`, `M1_iid_variants`, `M2_allele_additive`, `sensitivity:<name>`),
+`composition` (`harvest` = the cell's own end-of-cycle reads; `inoculum` = previous transfer),
+`n_cells`, `n_cultures`, `transfers`, `reference_transfers` (offsets average 0 there →
+they pin the level), `n_variants_in_design`, `m_hat_per_h`/`m_se` (community level),
+`sd_culture`/`sd_verA`/`sd_verB`/`sd_var` (REML SDs [1/h]), `se_scale` (√κ, the learned
+multiplier on s08's slope SE), `sd_noise_floor` (per-transfer noise floors), `reml_loglik`,
+`n_variance_params`, `reml_aic`, `lr_vs_M0`, `p_asymptotic` (χ̄² boundary mixture),
+`p_bootstrap` (parametric bootstrap under M0, 200 draws; main models only),
+`insample_r2_gain_vs_M0`, `loco_rmse`, `loco_skill_vs_M0` (1 − held-out MSE ratio, culture
+left out), `loco_cultures_better`/`_worse` (held-out MSE moved > 1%), `loco_n_cultures`,
+`loco_n_cells`, `tau_var_posterior_median`, `tau_var_upper95_bayes`,
+`tau_var_upper95_profile`, `spearman_vs_primary_resolvable`, and for the construct
+sensitivity `sd_construct_transfer` (M1) / `_M0`. Sensitivities: `pooled_noise_floor`,
+`no_culture_effect`, `inoculum_composition`, `identity_reference_only` (the literal
+μ = Σ f r on the reference transfers: no offsets, no culture effect),
+`construct_by_transfer_effect`; `note` explains a skipped one.
+
+**`community_unmixing_forward.csv`** — the forward check, one row per predictor
+(`counts_only_beta_pooled_over_tau_exp` = rates from read trajectories only;
+`s12_global_rate` = s12, partly circular because s12 was fit with the OD anchor): GLS slope
+`slope_k` of μ on Σ f·rate with transfer offsets and the M0 covariance (expected 1),
+`slope_se`, `ci95_lo/hi`, `p_slope_eq_0`, `p_slope_eq_1`, `within_transfer_pearson`/`_p`,
+`sd_predictor_within_transfer`, and where the predictor varies:
+`frac_between_transfer` (absorbed by offsets), `frac_between_culture` (confounded with a
+well effect), `frac_within_culture` (the cleanest signal).
+
+**`community_unmixing_signal_budget.csv`** — per transfer: `sd_composition_predicted`
+(spread of μ across cultures that the count-derived rates predict), `sd_mu_observed`,
+`median_mu_se`, `noise_sd_model` (median cell noise SD under M0), `signal_to_noise`.
+
+**`community_unmixing_cells.csv`** — per culture × transfer cell: `mu_obs_per_h`, `mu_se`,
+`is_reference`, `n_variants_present`, `n_effective` (1/Σ f²), `dominant_variant`/`_freq`,
+`composition_term_counts_per_h`, `counts_rate_coverage` (share of the cell's reads with a
+count-derived rate), `composition_term_s12_per_h`, `fitted_M0/M1/M2` (in-sample),
+`loco_pred_M0/M1/M2` (culture held out).
+
+**`community_unmixing_alleles.csv`** — from M2, per allele: `allele_kind`, `allele`,
+`exposure`, `max_freq`, `deviation_per_h`, `deviation_sd`, `counts_marginal_per_h`
+(s05 marginal / τ_exp).
+
+**`community_unmixing_concordance.csv`** — Spearman of `r_unmix_per_h` with the s12 and
+count-derived rates over the resolvable variants and over variants with peak frequency ≥ 0.10.
+
+**`community_unmixing_power.csv`** (`s15b`) — simulation on the real design: per `truth`
+(`counts` = the s09b trajectory-only rates; `s12` = the s12 global rates, primary model
+only), `config` (`with_culture_effect` = primary models, `without_culture_effect`) and
+`noise_multiplier` (1 = today's noise): `noise_sd_per_cell`,
+`n_sim`, `detection_rate` (LR test p < 0.05), `median_tau_hat`, `true_sd_variant_rates`,
+`true_sd_composition_term`, `n_dominant_variants` (peak frequency ≥ 0.10),
+`median_recovery_corr_dominant`, `frac_recovery_corr_positive`.
+
+`intermediate/s15_tau_posterior.csv` — the τ grid: `tau_sd`, `profile_reml_loglik`,
+`posterior_weight`, `lr_drop`. Figure: `figures/community_unmixing.png` (`s15c`).
+
 ---
 
 ## `intermediate/`
@@ -313,4 +390,6 @@ Same files and columns as `outputs/` and `outputs_copynumber/`, one folder per e
 | `cross_assay_discordance_TFMN4.csv` | cells where one assay predicts reads the other does not see (Poisson P < 0.001) |
 | `sensitivity_excl_A183.csv` | main vs sensitivity run: allele-effect correlation, robust-set changes, rate correlation, top-12 overlap, 4-var counts, fit R² |
 | `validation_wgs_db_vs_repo.csv` | DB-ingested WGS run vs committed `outputs/`, file by file |
-| `figures/` | `environment_overview`, `allele_effects_heatmap`, `allele_concordance`, `top_variants_by_environment`, `wgs_vs_amplicon_TFMN4`, `copy_number_by_environment`, `sensitivity_excl_A183` |
+| `community_unmixing_environments.csv` | `s15d`: one row per barcode environment — community level, noise, composition-predicted vs observed spread, forward-check slope and CI, M1/M2 variant spread (REML, 95% upper bound), LR and bootstrap p, held-out skill, resolvable variants, count-implied and s12-implied spreads, power today (and if the s12 rates were true), the s12 forward-check slope and CI (`forward_*_s12`), the noise multiplier needed for 80% power, sensitivity p-values (`p_<name>`) |
+| `community_unmixing_forward_meta.csv` | `s15d`: inverse-variance pooled forward-check slope over the independent environments, once per TFMN4 representative (amplicon / excl. A183 / WGS share their OD cells): `pooled_slope`, `pooled_se`, `ci95_lo/hi`, `p_slope_eq_0/1`, `cochran_q`, `q_p`, `i2` |
+| `figures/` | `environment_overview`, `allele_effects_heatmap`, `allele_concordance`, `top_variants_by_environment`, `wgs_vs_amplicon_TFMN4`, `copy_number_by_environment`, `sensitivity_excl_A183`, `community_unmixing_environments` (`s15d`) |

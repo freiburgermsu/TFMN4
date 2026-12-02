@@ -541,3 +541,49 @@ trajectories have all 4 transfers observed so this is clean). Outputs:
 deployed and leaves it unchanged elsewhere, but that reduction does **not** translate to
 lower *out-of-sample* error at 4 transfers — so it is a better *description* of the
 observed trajectory, not a better *predictor* of unseen timepoints.
+
+---
+
+## 12. Complementary community unmixing (`s15`)
+
+Every other stage estimates a variant's rate from how its **relative frequency changes**.
+`s15` asks the inverse question from the community side. The community exponential-phase
+rate is the abundance-weighted mean of the variants' rates (μ = Σᵢ fᵢ rᵢ, the identity s08
+cites), so many cultures of different composition give a linear system in the absolute
+rates rᵢ. Full write-up, with every result and confound: [`COMMUNITY_UNMIXING.md`](COMMUNITY_UNMIXING.md).
+
+**Model.** `μ_{c,t} = α_t + g_c + Σᵢ f_{c,t,i} rᵢ + ε`, where rᵢ = m + uᵢ. The offsets α_t
+are per-transfer fixed effects, averaging 0 over the reference transfers so that m is
+the absolute level. g_c is a culture (well) random effect. The deviations uᵢ are
+N(0, τ²) iid (M1) or verA + verB + residual (M2). The noise is ε ~ N(0, κ·se² + σ_t²),
+with s08's SE rescaled and a per-transfer floor. **Every variance is a REML estimate**:
+the shrinkage of each variant toward m is an empirical-Bayes ridge set by the data,
+not by hand-chosen weights as in s12. The headline rates average over the uncertainty
+in τ (flat prior), because a plug-in τ̂ ≈ 0 makes weak-signal posteriors over-confident
+(simulation: plug-in z-SD up to 4).
+
+**Tests.** The likelihood ratio of M1/M2 against the composition-blind M0 (χ̄² and
+parametric bootstrap); leave-one-culture-out prediction; a forward check, in which the
+count-derived relative rates (s09b / τ_exp, no OD) weighted by composition should
+predict within-transfer μ differences with slope 1; a signal budget; a power
+simulation on the real design with the count-derived rates as truth (`s15b`); and a
+prior-free per-variant SE. Five sensitivities cover the design choices: one pooled
+noise floor, no culture effect, inoculum composition, the literal identity on the
+reference transfers, and a construct × transfer effect.
+
+**Result.** In principle yes, in practice no. The composition-driven spread of μ across
+cultures (0.001–0.017/h) is 2–10× below the per-cell noise of μ (0.009–0.058/h). The
+pooled forward slope over six independent environments is 0.48 (95% CI −0.12 to 1.07;
+expected 1). No environment shows variant effects (bootstrap p ≥ 0.11), and held-out
+cultures are not predicted better than by the composition-blind model. Community data
+bound the SD of variant rates at ≤ 0.04–0.13/h, consistent with, but far looser than,
+the 0.009–0.024/h implied by the trajectories. If the trajectory rates are true,
+today's data detect them 0–7% of the time; 80% needs the community rate about 6–11×
+more precise, and a design whose cultures share variants. The s12 rates spread 2–45×
+wider than the trajectory-only rates. Weighted by composition they also fail the forward
+check (slopes ≈ 0.1; CI excludes 1 in 6/8), although a spread that large would be
+detectable (power 56–87% in TFMN4 and TFMN7 4MXB). The community data therefore reject
+the s12 spread, which independently supports s12's `anchor/prior-driven` flags. Every apparent detection
+during development traced to a confound: noise growing as cultures sweep, a transient
+sub-library/plate-column effect in TFMN7 4MXB, or well effects labelled as founder
+winners in TFMN4.

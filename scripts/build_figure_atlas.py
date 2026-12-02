@@ -55,11 +55,13 @@ CAPTION = {
     "wgs_vs_amplicon_TFMN4.png": "TFMN4 4MXB: whole-genome vs targeted amplicon sequencing of the same 11 cultures.",
     "copy_number_by_environment.png": "Copy-number amplification rates per lineage across regions, carbon sources and platforms.",
     "sensitivity_excl_A183.png": "Contamination check: TFMN4 amplicon results with and without verA A183.",
+    "community_unmixing.png": "Community unmixing (s15): does composition × variant rate predict the community growth rate? Forward check, signal budget, held-out cultures, unmixed variant rates, identifiability, power.",
+    "community_unmixing_environments.png": "Community unmixing across environments: forward-check slope, variant-rate spread bound vs the read-trajectory spread, held-out skill, precision needed to unmix.",
 }
 ORDER = ["richness_collapse", "sweep_trajectories", "growth_matrix_overview", "growth_matrix_heatmap",
          "od_anchor_falsification", "global_growth_fit", "global_growth_forest_all", "segmented_overview",
          "segmented_parameters", "segmented_growth_examples", "segmented_gallery", "segmented_allele",
-         "model_comparison", "model_comparison_blindspot", "model_fit_error"]
+         "model_comparison", "model_comparison_blindspot", "model_fit_error", "community_unmixing"]
 
 
 def caption(name):
