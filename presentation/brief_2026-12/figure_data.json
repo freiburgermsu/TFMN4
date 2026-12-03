@@ -1,0 +1,570 @@
+{
+ "library": {
+  "n_verA": 199,
+  "n_verA_ai": 40,
+  "n_verA_rieske": 186,
+  "n_verA_taxa": 143,
+  "n_verB": 178,
+  "n_verB_reductase": 166,
+  "n_verB_vanillate_od": 165,
+  "large_desc": "~200 verA x ~200 verB",
+  "n_host_ver_deletions": 3,
+  "host_example": "\u2206verBACKP-\u03a9K between ACIAD_RS16975-ACIAD_04440; background m"
+ },
+ "design": {
+  "hours_per_transfer": [
+   26.4,
+   26.7
+  ],
+  "gen_per_cycle": [
+   2.699,
+   3.455
+  ],
+  "tau_exp": [
+   7.14,
+   8.34
+  ],
+  "n_od_transfers_tfmn4": 14,
+  "amp_transfers": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   13
+  ],
+  "wgs_transfers": [
+   3,
+   4,
+   6,
+   13
+  ]
+ },
+ "data": {
+  "wgs_samples_file": 24,
+  "wgs_cultures": 11,
+  "wgs_variants": 314,
+  "wgs_verA": 36,
+  "wgs_verB": 93,
+  "wgs_depth": [
+   101,
+   190,
+   274
+  ],
+  "envs": {
+   "TFMN4_methoxybenzoate_ACN3788_amplicon": {
+    "n_cultures": 11,
+    "transfers": "2,3,4,5,6,8,10,13",
+    "depth": 3926,
+    "n_variants": 1909,
+    "rich_first": 159.0,
+    "rich_last": 44.0,
+    "mu": 0.3196,
+    "n_estimable": 1329,
+    "top_winner": "A81",
+    "top_winner_wins": 6,
+    "s_p05": -0.1086,
+    "s_med": -0.0192,
+    "s_p95": 0.0544,
+    "global_r2": 0.948,
+    "rate_min": 0.09,
+    "rate_max": 0.452,
+    "n_testable": 702,
+    "n_adopted": 53,
+    "loocv": 0.649,
+    "loocv_better": "50/53"
+   },
+   "TFMN4_methoxybenzoate_ACN3788_wgs": {
+    "n_cultures": 11,
+    "transfers": "3,4,6,13",
+    "depth": 190,
+    "n_variants": 314,
+    "rich_first": 30.0,
+    "rich_last": 9.0,
+    "mu": 0.318,
+    "n_estimable": 237,
+    "top_winner": "A81",
+    "top_winner_wins": 6,
+    "s_p05": -0.0582,
+    "s_med": -0.0151,
+    "s_p95": 0.0599,
+    "global_r2": 0.946,
+    "rate_min": 0.153,
+    "rate_max": 0.461,
+    "n_testable": 66,
+    "n_adopted": 13,
+    "loocv": 0.923,
+    "loocv_better": "7/13"
+   },
+   "TFMN7_guaiacol_ACN3788_amplicon": {
+    "n_cultures": 10,
+    "transfers": "1,2,3,4,17",
+    "depth": 4182,
+    "n_variants": 3100,
+    "rich_first": 415.0,
+    "rich_last": 46.0,
+    "mu": 0.2941,
+    "n_estimable": 1013,
+    "top_winner": "A183",
+    "top_winner_wins": 8,
+    "s_p05": -0.0641,
+    "s_med": -0.0113,
+    "s_p95": 0.0551,
+    "global_r2": 0.887,
+    "rate_min": -0.474,
+    "rate_max": 0.616,
+    "n_testable": 527,
+    "n_adopted": 2,
+    "loocv": 1.47,
+    "loocv_better": "1/2"
+   },
+   "TFMN7_guaiacol_ACN3882_amplicon": {
+    "n_cultures": 9,
+    "transfers": "1,2,3,4,17",
+    "depth": 3766,
+    "n_variants": 4865,
+    "rich_first": 669.0,
+    "rich_last": 23.0,
+    "mu": 0.3006,
+    "n_estimable": 343,
+    "top_winner": "A183",
+    "top_winner_wins": 8,
+    "s_p05": -0.0877,
+    "s_med": -0.0169,
+    "s_p95": 0.0505,
+    "global_r2": 0.797,
+    "rate_min": -0.241,
+    "rate_max": 1.078,
+    "n_testable": 13,
+    "n_adopted": 0,
+    "loocv": null,
+    "loocv_better": "0/0"
+   },
+   "TFMN7_isovanillate_ACN3788_amplicon": {
+    "n_cultures": 4,
+    "transfers": "1,2,3,4,17",
+    "depth": 4321,
+    "n_variants": 1272,
+    "rich_first": 297.0,
+    "rich_last": 170.0,
+    "mu": 0.2626,
+    "n_estimable": 1217,
+    "top_winner": "A186",
+    "top_winner_wins": 2,
+    "s_p05": -0.0726,
+    "s_med": -0.0142,
+    "s_p95": 0.0387,
+    "global_r2": 0.989,
+    "rate_min": 0.108,
+    "rate_max": 0.334,
+    "n_testable": 817,
+    "n_adopted": 117,
+    "loocv": 0.655,
+    "loocv_better": "87/117"
+   },
+   "TFMN7_methoxybenzoate_ACN3788_amplicon": {
+    "n_cultures": 19,
+    "transfers": "1,2,3,4,17",
+    "depth": 4010,
+    "n_variants": 3178,
+    "rich_first": 195.0,
+    "rich_last": 17.0,
+    "mu": 0.2663,
+    "n_estimable": 1755,
+    "top_winner": "A88",
+    "top_winner_wins": 4,
+    "s_p05": -0.0784,
+    "s_med": -0.0124,
+    "s_p95": 0.0485,
+    "global_r2": 0.952,
+    "rate_min": 0.023,
+    "rate_max": 0.465,
+    "n_testable": 769,
+    "n_adopted": 83,
+    "loocv": 0.507,
+    "loocv_better": "63/83"
+   },
+   "TFMN7_veratrate_ACN3788_amplicon": {
+    "n_cultures": 4,
+    "transfers": "1,2,3,4,17",
+    "depth": 4253,
+    "n_variants": 1565,
+    "rich_first": 400.0,
+    "rich_last": 221.5,
+    "mu": 0.237,
+    "n_estimable": 1582,
+    "top_winner": "A183",
+    "top_winner_wins": 2,
+    "s_p05": -0.0716,
+    "s_med": -0.0165,
+    "s_p95": 0.035,
+    "global_r2": 0.876,
+    "rate_min": 0.036,
+    "rate_max": 0.294,
+    "n_testable": 974,
+    "n_adopted": 228,
+    "loocv": 0.597,
+    "loocv_better": "160/228"
+   },
+   "TFMN4_methoxybenzoate_ACN3788_amplicon_excl_A183": {
+    "n_cultures": 11,
+    "transfers": "2,3,4,5,6,8,10,13",
+    "depth": 3830,
+    "n_variants": 1889,
+    "rich_first": 157.0,
+    "rich_last": 41.0,
+    "mu": 0.3196,
+    "n_estimable": 1312,
+    "top_winner": "A81",
+    "top_winner_wins": 6,
+    "s_p05": -0.1075,
+    "s_med": -0.0184,
+    "s_p95": 0.0549,
+    "global_r2": 0.96,
+    "rate_min": 0.091,
+    "rate_max": 0.493,
+    "n_testable": 701,
+    "n_adopted": 53,
+    "loocv": 0.634,
+    "loocv_better": "47/53"
+   }
+  },
+  "copy_number_envs": [
+   "KanR_pyruvate_EASy",
+   "dgoA_pyruvate_EASy",
+   "dgoA_pyruvate_TFMN1-TFMN4exp1",
+   "verAB_isovanillate_TFMN2",
+   "verAB_methoxybenzoate_TFMN2-TFMN3",
+   "verAB_vanillate_TFMN2",
+   "verC_methoxybenzoate_TFMN4exp2"
+  ]
+ },
+ "sweeps": {
+  "dataset": "TFMN4_methoxybenzoate_ACN3788_amplicon_excl_A183",
+  "culture": "concX_largeLib_SpeI.1",
+  "top": [
+   "A81-B8",
+   "A186-B79",
+   "A143-B84"
+  ],
+  "top_final": [
+   0.793,
+   0.073,
+   0.059
+  ],
+  "dom_median": [
+   0.13,
+   0.616
+  ],
+  "rich_median": [
+   157.0,
+   41.0
+  ],
+  "transfers": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   13
+  ]
+ },
+ "wgs_s": {
+  "n_estimable": 237,
+  "s_min": -0.37,
+  "s_max": 0.67,
+  "top": "A196-B151",
+  "clean_top": "A83-B40",
+  "clean_s": 0.56,
+  "clean_f": [
+   0.008,
+   0.59
+  ],
+  "clean_r2": 0.98,
+  "frac_nonmonotone": 0.76
+ },
+ "mu": {
+  "env_median": [
+   0.237,
+   0.3196
+  ],
+  "tfmn7_t1": [
+   0.11,
+   0.2
+  ],
+  "pyruvate": 0.8342,
+  "b4_4mxb": 0.2972,
+  "ratio": 2.8
+ },
+ "alleles": {
+  "pct": {
+   "A90": [
+    94,
+    60,
+    7
+   ],
+   "A78": [
+    88,
+    50,
+    23
+   ],
+   "A81": [
+    81,
+    54,
+    32
+   ]
+  },
+  "a90": [
+   0.104,
+   true
+  ],
+  "a78": [
+   0.061,
+   true
+  ],
+  "a81_wins": 6,
+  "a81_robust": false,
+  "n_cultures": 11
+ },
+ "assay": {
+  "freq_r": 0.78,
+  "dominant": 0.82,
+  "wgs_seen": 0.95,
+  "slope_same": 0.6,
+  "slope_4v8": 0.87,
+  "n_est": [
+   237,
+   1329
+  ]
+ },
+ "s12": {
+  "mu_bar": 0.318,
+  "n_rates": 314,
+  "rate_range": [
+   0.1535,
+   0.4614
+  ],
+  "se_laplace": 0.039,
+  "se_boot": 0.019,
+  "loso": 0.012,
+  "ident": {
+   "mixed": 208,
+   "anchor/prior-driven": 62,
+   "data-pinned": 44
+  },
+  "r2": 0.946
+ },
+ "seg": {
+  "n_testable": 66,
+  "n_adopted": 13,
+  "n_held": 47,
+  "r2": [
+   0.87,
+   1.0
+  ],
+  "wgs_loocv": [
+   0.923,
+   "7/13"
+  ],
+  "amp_loocv": [
+   0.649,
+   "50/53"
+  ],
+  "examples": [
+   "A185-B26",
+   "A153-B6",
+   "A83-B40"
+  ],
+  "b26": [
+   5,
+   5
+  ]
+ },
+ "cn": {
+  "n_lineages": 89,
+  "n_reliable": 24,
+  "n_amplifying": 1,
+  "pgi": [
+   "TFMN1.pgi.1",
+   0.071,
+   0.011,
+   0.019,
+   8
+  ],
+  "envs": {
+   "dgoA \u00b7 pyruvate \u00b7 EASy": {
+    "n": 22,
+    "amp": 0,
+    "lose": 0,
+    "testable": 22,
+    "adopted": 10,
+    "decel": 10,
+    "top": "nan"
+   },
+   "dgoA \u00b7 pyruvate \u00b7 TFMN": {
+    "n": 105,
+    "amp": 1,
+    "lose": 0,
+    "testable": 24,
+    "adopted": 2,
+    "decel": 20,
+    "top": "TFMN1.pgi.1 r=+0.071\u00b10.011 (q=0.019)"
+   },
+   "KanR \u00b7 pyruvate \u00b7 EASy": {
+    "n": 22,
+    "amp": 0,
+    "lose": 0,
+    "testable": 22,
+    "adopted": 5,
+    "decel": 10,
+    "top": "nan"
+   },
+   "verAB \u00b7 isovanillate \u00b7 TFMN": {
+    "n": 21,
+    "amp": 1,
+    "lose": 0,
+    "testable": 21,
+    "adopted": 3,
+    "decel": 8,
+    "top": "TFMN2.ACN3500.Iva.DEL6kb-DELvanK-DELadeK.4 r=+0.013\u00b10.001 (q=0.010)"
+   },
+   "verAB \u00b7 methoxybenzoate \u00b7 TFMN": {
+    "n": 26,
+    "amp": 0,
+    "lose": 0,
+    "testable": 4,
+    "adopted": 2,
+    "decel": 0,
+    "top": "nan"
+   },
+   "verAB \u00b7 vanillate \u00b7 TFMN": {
+    "n": 15,
+    "amp": 5,
+    "lose": 0,
+    "testable": 15,
+    "adopted": 1,
+    "decel": 7,
+    "top": "TFMN2.ACN3500.Van.DEL6kb-DELvanK-DELadeK.1 r=+0.010\u00b10.001 (q=0.016)"
+   },
+   "verC \u00b7 methoxybenzoate \u00b7 TFMN": {
+    "n": 34,
+    "amp": 0,
+    "lose": 0,
+    "testable": 11,
+    "adopted": 1,
+    "decel": 4,
+    "top": "nan"
+   }
+  }
+ },
+ "conc": {
+  "rho": [
+   -0.13,
+   0.28
+  ],
+  "rho_median": 0.07,
+  "mxb": 0.17,
+  "gua": 0.17,
+  "n_pairs": 15
+ },
+ "flags": {
+  "a183_t10": [
+   6,
+   30
+  ],
+  "a183_t13": [
+   11,
+   25
+  ],
+  "a183_early_max": 0.07,
+  "n_cultures": 11,
+  "nodna": [
+   "TFMN7verAB.ACN3788.Iva.noDNA.3",
+   4,
+   3762,
+   "A95-B123"
+  ]
+ },
+ "unmix": {
+  "n_env": 8,
+  "n_indep": 6,
+  "comp_sd": [
+   0.001,
+   0.0086
+  ],
+  "noise": [
+   0.0094,
+   0.058
+  ],
+  "pooled": [
+   0.48,
+   -0.12,
+   1.07,
+   0.09,
+   0.12
+  ],
+  "p_boot_min": 0.11,
+  "upper": [
+   0.0426,
+   0.13
+  ],
+  "implied": [
+   0.0092,
+   0.0238
+  ],
+  "s12_implied": [
+   0.0267,
+   0.4641
+  ],
+  "power": [
+   0.0,
+   0.07
+  ],
+  "power_s12_hi": [
+   0.56,
+   0.87
+  ],
+  "need": [
+   0.0914,
+   0.1581
+  ],
+  "n_not_reached": 4,
+  "resolvable": [
+   1,
+   11
+  ],
+  "s12_excl1": 6,
+  "loco_max": 0.06,
+  "indep_need": [
+   0.0914,
+   0.1581
+  ],
+  "indep_reached": [
+   "TFMN4 \u00b7 4MXB",
+   "TFMN7 \u00b7 4MXB",
+   "TFMN7 \u00b7 guaiacol"
+  ],
+  "indep_not_reached": [
+   "TFMN7 \u00b7 guaiacol (ACN3882)",
+   "TFMN7 \u00b7 isovanillate",
+   "TFMN7 \u00b7 veratrate"
+  ],
+  "indep_power": [
+   0.0,
+   0.07
+  ]
+ },
+ "joint": {
+  "n": 445,
+  "n_both": 81,
+  "n_amp_only": 131,
+  "n_wgs_only": 233,
+  "se_ratio": 1.12,
+  "ess": 1.39,
+  "b_amp_max": 0.0
+ }
+}
