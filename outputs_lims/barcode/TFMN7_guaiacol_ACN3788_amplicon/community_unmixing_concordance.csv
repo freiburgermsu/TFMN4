@@ -1,0 +1,5 @@
+compared_with,subset,n,spearman,p
+s12_global_rate,resolvable,4,,
+s12_global_rate,max_freq>=0.10,21,-0.173,0.4538755007762934
+counts_only_beta_pooled_over_tau_exp,resolvable,4,,
+counts_only_beta_pooled_over_tau_exp,max_freq>=0.10,21,0.039,0.8668411213715634

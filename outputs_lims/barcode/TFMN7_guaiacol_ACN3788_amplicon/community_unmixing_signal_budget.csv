@@ -1,0 +1,5 @@
+transfer,n_cells,sd_composition_predicted,sd_mu_observed,median_mu_se,noise_sd_model,signal_to_noise
+1,8,0.0008,0.0181,0.0306,0.0313,0.026
+3,10,0.0027,0.0883,0.1018,0.0313,0.086
+4,10,0.0025,0.0339,0.0183,0.0313,0.08
+17,10,0.0061,0.022,0.0841,0.0313,0.195

@@ -1,0 +1,3 @@
+predictor,note,n_cells,frac_between_transfer,frac_between_culture,frac_within_culture,slope_k,slope_se,ci95_lo,ci95_hi,p_slope_eq_0,p_slope_eq_1,within_transfer_pearson,within_transfer_p,sd_predictor_within_transfer
+counts_only_beta_pooled_over_tau_exp,s09b relative rates from read trajectories only (no OD),86,0.296,0.485,0.219,0.062,0.401,-0.724,0.849,0.8769096928454707,0.01943544755326854,-0.085,0.4366449976938965,0.0099
+s12_global_rate,s12 rates (fit WITH the OD anchor: partly circular),86,0.453,0.431,0.116,-0.146,0.084,-0.31,0.018,0.08180718498006453,1.264221660151167e-42,0.132,0.22739468879946906,0.0378

@@ -9,6 +9,8 @@ Stages:
   s02 OD time axis            s06 per-sample figures           s09b partial pooling
   s03 per-sample growth       s07 growth-matrix figure         s10  graded allele table
   s04 growth matrix           s08 OD bulk rate (mu_bulk)       s11  falsification figures
+  ... s12 global fit, s14 two-phase fit, and the COMPLEMENTARY s15 community unmixing
+  (per-variant rates from community growth x composition; s15b power, s15c figure)
 """
 from __future__ import annotations
 import sys
@@ -34,6 +36,9 @@ import s14b_segmented_summary
 import s14c_segmented_figures
 import s14d_model_comparison
 import s14e_fit_error
+import s15_community_unmixing
+import s15b_unmixing_power
+import s15c_unmixing_figures
 import s06_figures
 import s07_growth_matrix_figure
 import s11_falsification_figures
@@ -65,6 +70,10 @@ def main():
     s14d_model_comparison.main(); print(line)
     # --- focused fit-error comparison (1-var vs 4-var) ---
     s14e_fit_error.main(); print(line)
+    # --- COMPLEMENTARY community unmixing: per-variant rates from community growth x
+    #     composition (does not use the frequency trajectories) + its power analysis ---
+    s15_community_unmixing.main(); print(line)
+    s15b_unmixing_power.main(); print(line)
     # --- figures (non-essential) ---
     try:
         s06_figures.main()
@@ -73,6 +82,7 @@ def main():
         s12c_growth_forest_all.main()
         s14_segmented_growth.make_figure()
         s14c_segmented_figures.main()
+        s15c_unmixing_figures.main()
     except Exception as e:
         print(f"[figures] skipped ({type(e).__name__}: {e})")
     print("=" * 70)
@@ -89,6 +99,8 @@ def main():
     print("  outputs/figures/segmented_{overview,parameters,gallery,allele}.png     (segmented figures)")
     print("  outputs/figures/model_comparison{,_blindspot}.png                      (1-var vs 4-var figures)")
     print("  outputs/figures/model_fit_error.png                                    (1-var vs 4-var fit error)")
+    print("  outputs/community_unmixing_{rates,summary,forward,...}.csv              (community unmixing, s15)")
+    print("  outputs/figures/community_unmixing.png                                 (community unmixing figure)")
     print("  outputs/intermediate/od_bulk_condition_summary.csv  (the one absolute OD/h rate)")
 
 

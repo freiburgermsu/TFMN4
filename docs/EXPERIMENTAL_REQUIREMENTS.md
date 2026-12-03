@@ -49,6 +49,7 @@ not enable per-variant biomass/h.
 | + cross-sample bridging (this repo, `s09`) | ✅ (common relative scale) | ❌ | ❌ | / cycle, / generation |
 | + within-cycle OD exponential slope (`s08`) | ✅ | ✅ (one number) | ❌ (fails go/no-go here) | adds **community** OD-specific h⁻¹ |
 | + OD→biomass calibration curve | ✅ | ✅ (in biomass units) | ❌ | community **gDW** h⁻¹ |
+| + many community rates × compositions, **unmixed** (`s15`) | ✅ | ✅ | ⚠️ in principle (μ = Σ f r); not at today's μ noise (power 0–7%) | per-variant h⁻¹ only with ~6–11× more precise μ and cultures that share variants |
 | **+ absolute abundance anchor** (spike-in / qPCR-ddPCR / cell count) | ✅ | ✅ | ⚠️ only if also sampled during growth | absolute Nᵢ(t) |
 | **+ within-exponential-phase barcode sampling** | ✅ | ✅ | ✅ (in the competition) | per-variant cells/h (→ biomass/h with calibration) |
 | **+ per-variant cell mass** (Coulter/flow/microscopy) | — | — | converts cells/h ↔ biomass/h | per-variant **gDW** h⁻¹ |
@@ -90,6 +91,19 @@ mass → **biomass/h**.
   to **validate** the competition-derived ranking, not replace it.
 
 ---
+
+### Goal C — per-variant rates by *unmixing* community growth (`s15`, docs/COMMUNITY_UNMIXING.md)
+Many community rates of differently-composed cultures form a linear system in the
+per-variant rates (μ = Σᵢ fᵢ rᵢ). On the current data that system is far too noisy:
+composition moves μ by only 0.001–0.017/h between cultures, while one max-slope μ
+carries 0.009–0.058/h of noise. Making it work would need:
+- **a more precise community rate**, about 6–11× (noise ×0.09–0.16): dense OD reads fitted
+  with a growth model instead of one 3-reading window, and replicate wells;
+- **known, overlapping compositions**: arrayed defined mixtures, or replicate wells
+  seeded with the same variants at different ratios, so that a variant's effect is
+  not confounded with the one well its founder sweep happened in.
+Goal B (monocultures) stays the more direct route; Goal C would reuse the competition
+format.
 
 ## 5. What the in-progress amplicon resequencing does (and doesn't)
 

@@ -1,0 +1,16 @@
+truth,config,noise_multiplier,noise_sd_per_cell,n_sim,detection_rate,median_tau_hat,true_sd_variant_rates,true_sd_composition_term,n_dominant_variants,median_recovery_corr_dominant,frac_recovery_corr_positive
+counts,with_culture_effect,1.0,0.0391,100,0.04,0.0,0.0147,0.0083,36,0.145,0.79
+counts,with_culture_effect,0.5,0.0195,100,0.12,0.0067,0.0147,0.0083,36,0.198,0.97
+counts,with_culture_effect,0.25,0.0098,100,0.32,0.0103,0.0147,0.0083,36,0.392,1.0
+counts,with_culture_effect,0.1,0.0039,100,0.91,0.0153,0.0147,0.0083,36,0.628,1.0
+counts,with_culture_effect,0.05,0.002,100,1.0,0.0178,0.0147,0.0083,36,0.731,1.0
+counts,without_culture_effect,1.0,0.0403,100,0.13,0.0,0.0147,0.0083,36,0.147,0.82
+counts,without_culture_effect,0.5,0.0201,100,0.16,0.0067,0.0147,0.0083,36,0.215,0.95
+counts,without_culture_effect,0.25,0.0101,100,0.41,0.0089,0.0147,0.0083,36,0.397,1.0
+counts,without_culture_effect,0.1,0.004,100,1.0,0.0142,0.0147,0.0083,36,0.618,1.0
+counts,without_culture_effect,0.05,0.002,100,1.0,0.0175,0.0147,0.0083,36,0.715,1.0
+s12,with_culture_effect,1.0,0.0391,100,0.86,0.0645,0.0524,0.0438,36,0.596,1.0
+s12,with_culture_effect,0.5,0.0195,100,0.98,0.062,0.0524,0.0438,36,0.697,1.0
+s12,with_culture_effect,0.25,0.0098,100,1.0,0.0613,0.0524,0.0438,36,0.768,1.0
+s12,with_culture_effect,0.1,0.0039,100,1.0,0.0569,0.0524,0.0438,36,0.843,1.0
+s12,with_culture_effect,0.05,0.002,100,1.0,0.0554,0.0524,0.0438,36,0.881,1.0
