@@ -483,7 +483,8 @@ def fig_concordance():
         for j in range(V.shape[1]):
             if not np.isnan(V[i, j]):
                 ax.text(j, i, f"{V[i, j]:+.2f}", ha="center", va="center", fontsize=20, color=DARK)
-    ax.set_xticks(range(V.shape[1]), short[1:], rotation=35, ha="right", fontsize=18)
+    # vertical, centred labels: a slanted right-aligned label reads as belonging to the column on its left
+    ax.set_xticks(range(V.shape[1]), short[1:], rotation=90, ha="center", fontsize=18)
     ax.set_yticks(range(V.shape[0]), short[:-1], fontsize=18)
     ax.grid(False)
     for sp in ax.spines.values():
